@@ -63,13 +63,7 @@ Test without any model: `python -m hw_assistant --no-llm`.  Unit tests: `pytest 
 ## Ideas to extend
 Network/Wi-Fi (`lspci`, `/sys/class/net`), `jc` for more parsers, voice/TUI (Textual), an eval set of 30 questions with expected tool calls, OpenAI-compatible backend for cloud fallback.
 
-## Run modes and status
-| Mode | Command | What runs |
-|---|---|---|
-| Real LLM | `python -m hw_assistant --model qwen2.5:7b` | `agent.py` loop with a local Ollama model |
-| Scripted demo | `python -m hw_assistant --demo-model` | same `agent.py` loop, keyword-based stand-in "model" |
-| Rule-based | `python -m hw_assistant --no-llm` | keyword router, no agent loop |
-
-Tests (`pytest -q`) cover parsers, safety checks, fallbacks and the agent loop with scripted models.
-Not yet verified: behaviour with a real LLM (no model was installed on the dev machine).
-Tested inside WSL2, where slot/max-RAM and disk type are correctly reported as undeterminable.
+## Publishing on Render (demo web UI)
+`python -m hw_assistant.web` serves a small chat page (stdlib only). The Dockerfile installs the
+inspection tools and runs it as a non-root user. On a cloud host the answers describe the *server*,
+and the scripted stand-in model is used - the page says so.
